@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Bank Management System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+:root{--navy:#10213b;--blue:#0879bd;--pale:#f3f7fb}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--pale);color:#26364a;min-height:100vh}
+.navbar{background:var(--navy)}.brand-icon{background:#0879bd;border-radius:9px;padding:7px 10px}
+.hero{background:linear-gradient(120deg,#10213b,#075985);color:white;padding:65px 0;border-radius:0 0 28px 28px}
+.view{display:none}.view.active{display:block}.portal,.stat,.panel{border:0;border-radius:16px;box-shadow:0 5px 22px #10213b12}
+.portal{transition:.2s}.portal:hover{transform:translateY(-4px)}
+.stat{padding:18px;background:white}.stat i{font-size:1.7rem;color:var(--blue)}
+.table thead th{background:#eef3f8;color:#43546a;font-size:.8rem;text-transform:uppercase;white-space:nowrap}
+footer{background:#10213b;color:#cbd5e1}.muted-small{font-size:.85rem;color:#718096}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+ <div class="container">
+  <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#" onclick="app.go('home')"><span class="brand-icon"><i class="bi bi-journal-bookmark-fill"></i></span> BOOK BANK <span class="text-info">SYSTEM</span></a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto align-items-lg-center gap-2" id="navLinks"></ul></div>
+ </div>
+</nav>
+<main class="container-fluid px-0">
+<!-- HOME -->
+<section id="home" class="view active">
+ <div class="hero text-center"><div class="container">
+  <h1 class="display-5 fw-bold">College Book Bank Management System</h1>
+  <p class="lead mx-auto my-3" style="max-width:760px">A simple digital platform to browse textbooks, request books, manage book stock, issue books and process returns.</p>
+  <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+   <button class="btn btn-info btn-lg fw-semibold" onclick="app.go('studentLogin')"><i class="bi bi-mortarboard me-1"></i> Student Login</button>
+   <button class="btn btn-outline-light btn-lg fw-semibold" onclick="app.go('librarianLogin')"><i class="bi bi-person-workspace me-1"></i> Librarian Login</button>
+  </div>
+ </div></div>
+ <div class="container py-5">
+  <div class="row g-4">
+   <div class="col-md-6"><div class="card portal h-100 p-4"><div class="d-flex gap-3 align-items-center"><i class="bi bi-person-circle fs-1 text-primary"></i><div><h4 class="mb-0">Student Portal</h4><span class="text-secondary">Browse, request and return books</span></div></div><p class="my-3">Students can search the book catalogue, request available books, check approvals, view issued books and request a return.</p><div class="alert alert-light small mb-3">Demo ID: <b>23071A0501</b> &nbsp; Password: <b>student@123</b></div><button class="btn btn-primary w-100 mt-auto" onclick="app.go('studentLogin')">Open Student Portal</button></div></div>
+   <div class="col-md-6"><div class="card portal h-100 p-4"><div class="d-flex gap-3 align-items-center"><i class="bi bi-shield-lock fs-1 text-dark"></i><div><h4 class="mb-0">Librarian Portal</h4><span class="text-secondary">Manage books, issues and returns</span></div></div><p class="my-3">Librarians can add or edit books, approve/reject requests, see which student borrowed each book and confirm returns.</p><div class="alert alert-light small mb-3">Demo ID: <b>LIB-ADMIN</b> &nbsp; Password: <b>admin@123</b></div><button class="btn btn-dark w-100 mt-auto" onclick="app.go('librarianLogin')">Open Librarian Portal</button></div></div>
+  </div>
+  <div class="row g-3 mt-3 text-center">
+   <div class="col-md-4"><div class="bg-white rounded-4 p-4 h-100"><i class="bi bi-search fs-2 text-primary"></i><h5 class="mt-2">Book Catalogue</h5><p class="text-secondary small mb-0">Search books by title, author or category.</p></div></div>
+   <div class="col-md-4"><div class="bg-white rounded-4 p-4 h-100"><i class="bi bi-arrow-left-right fs-2 text-primary"></i><h5 class="mt-2">Issue & Return</h5><p class="text-secondary small mb-0">Track book requests, issue dates and returns.</p></div></div>
+   <div class="col-md-4"><div class="bg-white rounded-4 p-4 h-100"><i class="bi bi-clipboard-data fs-2 text-primary"></i><h5 class="mt-2">Inventory Control</h5><p class="text-secondary small mb-0">Librarian manages stock and circulation records.</p></div></div>
+  </div>
+ </div>
+</section>
+<!-- STUDENT LOGIN -->
+<section id="studentLogin" class="view container py-5"><div class="row justify-content-center"><div class="col-md-6 col-lg-5"><div class="card panel overflow-hidden"><div class="bg-primary text-white text-center p-4"><i class="bi bi-mortarboard fs-1"></i><h3>Student Login</h3><p class="mb-0">Book Bank Student Portal</p></div><div class="card-body p-4">
+ <div class="alert alert-info small">Demo: 23071A0501 / student@123</div>
+ <form onsubmit="event.preventDefault();app.studentLogin()"><label class="form-label">Hall Ticket Number</label><input id="studentId" class="form-control mb-3" value="23071A0501" required><label class="form-label">Password</label><input id="studentPass" type="password" class="form-control mb-4" value="student@123" required><button class="btn btn-primary w-100">Sign In</button></form>
+ </div><div class="card-footer text-center"><a href="#" onclick="app.go('home')">← Back to Home</a></div></div></div></div></section>
+<!-- LIBRARIAN LOGIN -->
+<section id="librarianLogin" class="view container py-5"><div class="row justify-content-center"><div class="col-md-6 col-lg-5"><div class="card panel overflow-hidden"><div class="bg-dark text-white text-center p-4"><i class="bi bi-shield-lock fs-1"></i><h3>Librarian Login</h3><p class="mb-0">Library Administration</p></div><div class="card-body p-4">
+ <div class="alert alert-secondary small">Demo: LIB-ADMIN / admin@123</div>
+ <form onsubmit="event.preventDefault();app.librarianLogin()"><label class="form-label">Staff ID</label><input id="libId" class="form-control mb-3" value="LIB-ADMIN" required><label class="form-label">Password</label><input id="libPass" type="password" class="form-control mb-4" value="admin@123" required><button class="btn btn-dark w-100">Sign In</button></form>
+ </div><div class="card-footer text-center"><a href="#" onclick="app.go('home')">← Back to Home</a></div></div></div></div></section>
+<!-- STUDENT DASHBOARD -->
+<section id="studentDash" class="view container py-4">
+ <div class="d-flex flex-wrap justify-content-between align-items-center mb-4"><div><h2 class="fw-bold mb-1" id="studentWelcome">Student Dashboard</h2><div class="text-secondary" id="studentInfo"></div></div><button class="btn btn-outline-danger" onclick="app.logout()">Logout</button></div>
+ <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="stat"><span class="text-secondary">Book titles</span><h3 id="sTotal">0</h3><i class="bi bi-bookshelf"></i></div></div><div class="col-6 col-lg-3"><div class="stat"><span class="text-secondary">My issued books</span><h3 id="sIssued">0</h3><i class="bi bi-book-half"></i></div></div><div class="col-6 col-lg-3"><div class="stat"><span class="text-secondary">Pending requests</span><h3 id="sPending">0</h3><i class="bi bi-hourglass-split"></i></div></div><div class="col-6 col-lg-3"><div class="stat"><span class="text-secondary">Return requests</span><h3 id="sReturns">0</h3><i class="bi bi-arrow-return-left"></i></div></div></div>
+ <ul class="nav nav-pills gap-2 mb-3"><li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#studentCatalog">Browse & Request Books</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#studentRecords">My Books & Requests</button></li></ul>
+ <div class="tab-content"><div class="tab-pane fade show active" id="studentCatalog"><div class="card panel p-3 mb-3"><input id="bookSearch" class="form-control" placeholder="Search by title, author or category" oninput="app.renderStudentBooks()"></div><div class="row g-3" id="studentBookList"></div></div>
+ <div class="tab-pane fade" id="studentRecords"><div class="card panel mb-3"><div class="card-header fw-bold">My Requests</div><div class="table-responsive"><table class="table mb-0 align-middle"><thead><tr><th>Book</th><th>Date</th><th>Status</th><th>Remarks</th></tr></thead><tbody id="myRequests"></tbody></table></div></div>
+ <div class="card panel"><div class="card-header fw-bold">My Issued Books / Return Status</div><div class="table-responsive"><table class="table mb-0 align-middle"><thead><tr><th>Book</th><th>Issue date</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody id="myIssues"></tbody></table></div></div></div></div>
+</section>
+<!-- LIBRARIAN DASHBOARD -->
+<section id="librarianDash" class="view container py-4">
+ <div class="d-flex flex-wrap justify-content-between align-items-center mb-4"><div><h2 class="fw-bold mb-1">Librarian Dashboard</h2><div class="text-secondary">Manage inventory, student requests, issued books and returns</div></div><div class="d-flex gap-2"><button class="btn btn-primary" onclick="app.openBookModal()">+ Add Book</button><button class="btn btn-outline-danger" onclick="app.logout()">Logout</button></div></div>
+ <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="stat">Book titles<h3 id="aTitles">0</h3></div></div><div class="col-6 col-lg-3"><div class="stat">Total copies<h3 id="aCopies">0</h3></div></div><div class="col-6 col-lg-3"><div class="stat">Available copies<h3 id="aAvailable">0</h3></div></div><div class="col-6 col-lg-3"><div class="stat">Issued copies<h3 id="aIssued">0</h3></div></div></div>
+ <ul class="nav nav-tabs mb-3"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inventoryTab">Inventory</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#requestsTab">Book Requests <span class="badge text-bg-warning" id="pendingCount">0</span></button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#issuesTab">Issued Books & Returns</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#studentsTab">Students</button></li></ul>
+ <div class="tab-content">
+ <div class="tab-pane fade show active" id="inventoryTab"><div class="card panel"><div class="card-header"><input id="adminSearch" class="form-control" placeholder="Search inventory..." oninput="app.renderAdmin()"></div><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>ID</th><th>Title / Author</th><th>Category</th><th>Total</th><th>Available</th><th>Actions</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div></div>
+ <div class="tab-pane fade" id="requestsTab"><div class="card panel"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Student</th><th>Book</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead><tbody id="requestRows"></tbody></table></div></div></div>
+ <div class="tab-pane fade" id="issuesTab"><div class="card panel"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Student</th><th>Book</th><th>Issue date</th><th>Due date</th><th>Return status</th><th>Action</th></tr></thead><tbody id="issueRows"></tbody></table></div></div></div>
+ <div class="tab-pane fade" id="studentsTab"><div class="card panel"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Hall Ticket</th><th>Name</th><th>Branch</th><th>Issued books</th></tr></thead><tbody id="studentRows"></tbody></table></div></div></div>
+ </div>
+</section>
+</main>
+<footer class="text-center py-4 mt-5"><div class="container small">Book Bank Management System • HTML, CSS, Bootstrap and JavaScript</div></footer>
+<!-- BOOK MODAL -->
+<div class="modal fade" id="bookModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form onsubmit="event.preventDefault();app.saveBook()"><div class="modal-header bg-dark text-white"><h5 class="modal-title" id="modalTitle">Add Book</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button></div><div class="modal-body"><input type="hidden" id="editOriginalId"><label class="form-label">Book ID</label><input id="bId" class="form-control mb-2" required><label class="form-label">Book title</label><input id="bTitle" class="form-control mb-2" required><label class="form-label">Author</label><input id="bAuthor" class="form-control mb-2" required><label class="form-label">Category</label><select id="bCategory" class="form-select mb-2"><option>Computer Science</option><option>Programming</option><option>Mathematics</option><option>Physics</option><option>Electronics</option><option>English</option></select><label class="form-label">Total copies</label><input id="bQty" type="number" min="1" class="form-control" required></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save Book</button></div></form></div></div></div>
+<div class="toast-container position-fixed top-0 end-0 p-3"><div id="toast" class="toast"><div class="toast-body" id="toastText"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const seedBooks=[
+{id:"CS-201",title:"Operating System Concepts",author:"Silberschatz, Galvin",category:"Computer Science",total:15,available:14},
+{id:"CS-202",title:"Data Structures Using C",author:"Reema Thareja",category:"Programming",total:20,available:18},
+{id:"MA-201",title:"Higher Engineering Mathematics",author:"B.S. Grewal",category:"Mathematics",total:25,available:23},
+{id:"EC-201",title:"Digital Logic and Computer Design",author:"M. Morris Mano",category:"Electronics",total:12,available:11},
+{id:"PY-101",title:"Engineering Physics",author:"Avadhanulu and Kshirsagar",category:"Physics",total:18,available:18},
+{id:"HS-101",title:"Technical Communication Skills",author:"Meenakshi Raman",category:"English",total:30,available:30},
+{id:"CS-203",title:"Database System Concepts",author:"Silberschatz and Korth",category:"Computer Science",total:14,available:14}
+];
+const seedStudents=[
+{id:"23071A0501",pass:"student@123",name:"K. Rajesh Kumar",branch:"CSE"},
+{id:"23071A0502",pass:"student@123",name:"V. Sneha Reddy",branch:"CSE"},
+{id:"23071A0415",pass:"student@123",name:"P. Akhil Teja",branch:"ECE"}
+];
+const read=(key,seed)=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(seed));try{return JSON.parse(localStorage.getItem(key))||[]}catch{return seed}};
+const app={
+ books:[],students:[],requests:[],issues:[],session:null,
+ init(){this.books=read("bb_books",seedBooks);this.students=read("bb_students",seedStudents);this.requests=read("bb_requests",[]);this.issues=read("bb_issues",[]);this.session=JSON.parse(sessionStorage.getItem("bb_session")||"null");this.nav();if(this.session)this.go(this.session.role==="STUDENT"?"studentDash":"librarianDash");else this.go("home")},
+ save(){localStorage.setItem("bb_books",JSON.stringify(this.books));localStorage.setItem("bb_requests",JSON.stringify(this.requests));localStorage.setItem("bb_issues",JSON.stringify(this.issues));localStorage.setItem("bb_students",JSON.stringify(this.students))},
+ toast(msg){document.getElementById("toastText").textContent=msg;bootstrap.Toast.getOrCreateInstance(document.getElementById("toast")).show()},
+ go(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);this.nav();if(id==="studentDash")this.renderStudent();if(id==="librarianDash")this.renderAdmin()},
+ nav(){
+  const n=document.getElementById("navLinks");
+  if(!this.session){
+   n.innerHTML=`<li class="nav-item"><a class="nav-link" href="#" onclick="app.go('home');return false">Home</a></li>
+   <li class="nav-item"><a class="nav-link" href="#" onclick="app.go('studentLogin');return false">Student Login</a></li>
+   <li class="nav-item"><a class="nav-link" href="#" onclick="app.go('librarianLogin');return false">Librarian Login</a></li>`;
+  }else{
+   const dash=this.session.role==="STUDENT"?"studentDash":"librarianDash";
+   n.innerHTML=`<li class="nav-item"><span class="nav-link text-info">${this.session.name||"Librarian"}</span></li>
+   <li class="nav-item"><a class="nav-link" href="#" onclick="app.go('${dash}');return false">Dashboard</a></li>
+   <li class="nav-item"><a class="nav-link text-warning" href="#" onclick="app.logout();return false">Logout</a></li>`;
+  }
+ },
+ studentLogin(){let id=document.getElementById("studentId").value.trim(),p=document.getElementById("studentPass").value;let s=this.students.find(x=>x.id===id&&x.pass===p);if(!s){alert("Invalid student ID or password.");return}this.session={role:"STUDENT",id:s.id,name:s.name};sessionStorage.setItem("bb_session",JSON.stringify(this.session));this.go("studentDash")},
+ librarianLogin(){if(document.getElementById("libId").value.trim()==="LIB-ADMIN"&&document.getElementById("libPass").value==="admin@123"){this.session={role:"LIBRARIAN",name:"Librarian Admin"};sessionStorage.setItem("bb_session",JSON.stringify(this.session));this.go("librarianDash")}else alert("Invalid librarian ID or password.")},
+ logout(){this.session=null;sessionStorage.removeItem("bb_session");this.go("home")},
+ currentStudent(){return this.students.find(s=>s.id===this.session.id)},
+ renderStudent(){let s=this.currentStudent();if(!s){this.logout();return}let mine=this.issues.filter(i=>i.studentId===s.id);document.getElementById("studentWelcome").textContent="Welcome, "+s.name;document.getElementById("studentInfo").textContent=s.id+" • "+s.branch;document.getElementById("sTotal").textContent=this.books.length;document.getElementById("sIssued").textContent=mine.filter(i=>!i.returned).length;document.getElementById("sPending").textContent=this.requests.filter(r=>r.studentId===s.id&&r.status==="PENDING").length;document.getElementById("sReturns").textContent=mine.filter(i=>i.returnRequested&&!i.returned).length;this.renderStudentBooks();this.renderStudentRecords()},
+ renderStudentBooks(){let q=(document.getElementById("bookSearch")?.value||"").toLowerCase();let rows=this.books.filter(b=>(b.title+" "+b.author+" "+b.id+" "+b.category).toLowerCase().includes(q));document.getElementById("studentBookList").innerHTML=rows.map(b=>{let already=this.requests.some(r=>r.studentId===this.session.id&&r.bookId===b.id&&r.status==="PENDING")||this.issues.some(i=>i.studentId===this.session.id&&i.bookId===b.id&&!i.returned);return `<div class="col-md-6 col-xl-4"><div class="card panel h-100 p-3"><div class="d-flex justify-content-between"><span class="badge text-bg-light">${b.id}</span><span class="badge ${b.available>0?"text-bg-success":"text-bg-danger"}">${b.available} available</span></div><h5 class="mt-3">${this.esc(b.title)}</h5><p class="text-secondary mb-1">${this.esc(b.author)}</p><small class="text-secondary">${this.esc(b.category)}</small><button class="btn btn-primary mt-3" ${b.available<1||already?"disabled":""} onclick="app.requestBook('${b.id}')">${already?"Already requested / issued":b.available<1?"Out of stock":"Request this book"}</button></div></div>`}).join("")||'<p class="text-secondary">No books found.</p>'},
+ requestBook(id){if(this.requests.some(r=>r.studentId===this.session.id&&r.bookId===id&&r.status==="PENDING")||this.issues.some(i=>i.studentId===this.session.id&&i.bookId===id&&!i.returned)){this.toast("You already have a pending request or active copy of this book.");return}let b=this.books.find(x=>x.id===id);if(!b||b.available<1){this.toast("This book is currently unavailable.");return}this.requests.push({id:"REQ-"+Date.now(),studentId:this.session.id,bookId:id,date:new Date().toISOString().slice(0,10),status:"PENDING",remarks:"Waiting for librarian approval"});this.save();this.renderStudent();this.toast("Book request sent to librarian.")},
+ renderStudentRecords(){let s=this.session.id,rs=this.requests.filter(r=>r.studentId===s),is=this.issues.filter(i=>i.studentId===s);document.getElementById("myRequests").innerHTML=rs.map(r=>{let b=this.books.find(x=>x.id===r.bookId);return `<tr><td>${this.esc(b?.title||r.bookId)}</td><td>${r.date}</td><td><span class="badge ${r.status==="APPROVED"?"text-bg-success":r.status==="REJECTED"?"text-bg-danger":"text-bg-warning"}">${r.status}</span></td><td>${this.esc(r.remarks||"—")}</td></tr>`}).join("")||'<tr><td colspan="4" class="text-center text-secondary">No requests yet.</td></tr>';document.getElementById("myIssues").innerHTML=is.map(i=>{let b=this.books.find(x=>x.id===i.bookId);let status=i.returned?"Returned":i.returnRequested?"Return requested":"With you";return `<tr><td>${this.esc(b?.title||i.bookId)}</td><td>${i.issueDate}</td><td>${i.dueDate}</td><td>${status}</td><td>${!i.returned&&!i.returnRequested?`<button class="btn btn-sm btn-outline-primary" onclick="app.requestReturn('${i.id}')">Request Return</button>`:i.returnRequested&&!i.returned?'<span class="text-warning">Awaiting librarian</span>':'<span class="text-success">Completed</span>'}</td></tr>`}).join("")||'<tr><td colspan="5" class="text-center text-secondary">No issued books.</td></tr>'},
+ requestReturn(id){let i=this.issues.find(x=>x.id===id&&x.studentId===this.session.id);if(i&&!i.returned){i.returnRequested=true;this.save();this.renderStudent();this.toast("Return request sent. Please hand the book to the librarian.")}},
+ renderAdmin(){let total=this.books.reduce((n,b)=>n+b.total,0),avail=this.books.reduce((n,b)=>n+b.available,0);document.getElementById("aTitles").textContent=this.books.length;document.getElementById("aCopies").textContent=total;document.getElementById("aAvailable").textContent=avail;document.getElementById("aIssued").textContent=total-avail;document.getElementById("pendingCount").textContent=this.requests.filter(r=>r.status==="PENDING").length;let q=(document.getElementById("adminSearch")?.value||"").toLowerCase();document.getElementById("inventoryRows").innerHTML=this.books.filter(b=>(b.id+" "+b.title+" "+b.author).toLowerCase().includes(q)).map(b=>`<tr><td>${b.id}</td><td><b>${this.esc(b.title)}</b><br><small class="text-secondary">${this.esc(b.author)}</small></td><td>${b.category}</td><td>${b.total}</td><td>${b.available}</td><td><button class="btn btn-sm btn-outline-primary" onclick="app.editBook('${b.id}')">Edit</button> <button class="btn btn-sm btn-outline-danger" onclick="app.deleteBook('${b.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="6">No books.</td></tr>';
+ document.getElementById("requestRows").innerHTML=this.requests.map(r=>{let s=this.students.find(x=>x.id===r.studentId),b=this.books.find(x=>x.id===r.bookId);return `<tr><td>${this.esc(s?.name||r.studentId)}<br><small>${r.studentId}</small></td><td>${this.esc(b?.title||r.bookId)} (${r.bookId})<br><small>Stock: ${b?.available??0}</small></td><td>${r.date}</td><td>${r.status}</td><td>${r.status==="PENDING"?`<button class="btn btn-sm btn-success" onclick="app.approve('${r.id}')">Approve & Issue</button> <button class="btn btn-sm btn-outline-danger" onclick="app.reject('${r.id}')">Reject</button>`:"—"}</td></tr>`}).join("")||'<tr><td colspan="5" class="text-center">No requests.</td></tr>';
+ document.getElementById("issueRows").innerHTML=this.issues.map(i=>{let s=this.students.find(x=>x.id===i.studentId),b=this.books.find(x=>x.id===i.bookId);return `<tr><td>${this.esc(s?.name||i.studentId)}<br><small>${i.studentId}</small></td><td>${this.esc(b?.title||i.bookId)} (${i.bookId})</td><td>${i.issueDate}</td><td>${i.dueDate}</td><td>${i.returned?'<span class="text-success">Returned</span>':i.returnRequested?'<span class="text-warning">Return requested</span>':'With student'}</td><td>${i.returnRequested&&!i.returned?`<button class="btn btn-sm btn-success" onclick="app.acceptReturn('${i.id}')">Confirm Return</button>`:"—"}</td></tr>`}).join("")||'<tr><td colspan="6" class="text-center">No issue records.</td></tr>';
+ document.getElementById("studentRows").innerHTML=this.students.map(s=>`<tr><td>${s.id}</td><td>${this.esc(s.name)}</td><td>${s.branch}</td><td>${this.issues.filter(i=>i.studentId===s.id&&!i.returned).length}</td></tr>`).join("")},
+ approve(id){let r=this.requests.find(x=>x.id===id&&x.status==="PENDING"),b=this.books.find(x=>x.id===r?.bookId);if(!r||!b)return;if(b.available<1){this.toast("No copies available.");return}b.available--;r.status="APPROVED";r.remarks="Approved and issued by librarian";let d=new Date(),due=new Date();due.setDate(due.getDate()+30);this.issues.push({id:"ISS-"+Date.now(),studentId:r.studentId,bookId:r.bookId,issueDate:d.toISOString().slice(0,10),dueDate:due.toISOString().slice(0,10),returned:false,returnRequested:false});this.save();this.renderAdmin();this.toast("Request approved. Book issued to student.")},
+ reject(id){let r=this.requests.find(x=>x.id===id&&x.status==="PENDING");if(r){r.status="REJECTED";r.remarks="Request rejected by librarian";this.save();this.renderAdmin();this.toast("Request rejected.")}},
+ acceptReturn(id){let i=this.issues.find(x=>x.id===id&&!x.returned);if(!i)return;let b=this.books.find(x=>x.id===i.bookId);if(b){b.available=Math.min(b.total,b.available+1)}i.returned=true;i.returnDate=new Date().toISOString().slice(0,10);i.returnRequested=false;this.save();this.renderAdmin();this.toast("Return confirmed. Stock updated.")},
+ openBookModal(){document.getElementById("modalTitle").textContent="Add New Book";document.getElementById("editOriginalId").value="";document.getElementById("bId").disabled=false;["bId","bTitle","bAuthor"].forEach(x=>document.getElementById(x).value="");document.getElementById("bQty").value=1;bootstrap.Modal.getOrCreateInstance(document.getElementById("bookModal")).show()},
+ editBook(id){let b=this.books.find(x=>x.id===id);if(!b)return;document.getElementById("modalTitle").textContent="Edit Book";document.getElementById("editOriginalId").value=id;document.getElementById("bId").value=b.id;document.getElementById("bId").disabled=true;document.getElementById("bTitle").value=b.title;document.getElementById("bAuthor").value=b.author;document.getElementById("bCategory").value=b.category;document.getElementById("bQty").value=b.total;bootstrap.Modal.getOrCreateInstance(document.getElementById("bookModal")).show()},
+ saveBook(){let old=document.getElementById("editOriginalId").value,id=document.getElementById("bId").value.trim(),title=document.getElementById("bTitle").value.trim(),author=document.getElementById("bAuthor").value.trim(),category=document.getElementById("bCategory").value,qty=Number(document.getElementById("bQty").value);if(!id||!title||!author||qty<1)return;let b=this.books.find(x=>x.id===old);if(b){let issued=b.total-b.available;if(qty<issued){alert("Total copies cannot be less than currently issued copies ("+issued+").");return}b.title=title;b.author=author;b.category=category;b.total=qty;b.available=qty-issued}else{if(this.books.some(x=>x.id===id)){alert("Book ID already exists.");return}this.books.push({id,title,author,category,total:qty,available:qty})}this.save();bootstrap.Modal.getInstance(document.getElementById("bookModal")).hide();this.renderAdmin();this.toast(old?"Book updated.":"Book added.")},
+ deleteBook(id){let b=this.books.find(x=>x.id===id);if(!b)return;if(b.available!==b.total){alert("Cannot delete a book while copies are issued.");return}if(!confirm("Delete "+b.title+" from catalogue?"))return;this.books=this.books.filter(x=>x.id!==id);this.save();this.renderAdmin();this.toast("Book deleted.")},
+ esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+};
+document.addEventListener("DOMContentLoaded",()=>app.init());
+</script>
+</body>
+</html>
